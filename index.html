@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobGrin Master Admin - Complete Platform Governance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+        <div class="text-center">
+            <div class="loading-spinner mx-auto mb-4"></div>
+            <p class="text-gray-600">Loading JobGrin Admin...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Main Container -->
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="w-64 bg-white shadow-lg flex-shrink-0 overflow-y-auto transition-all duration-300">
+            <div class="p-6 border-b bg-gradient-to-r from-blue-600 to-blue-700">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fas fa-briefcase text-blue-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-white">JobGrin</h1>
+                        <p class="text-xs text-blue-100">Master Admin</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="p-4" id="sidebarNav">
+                <!-- Navigation will be loaded by JavaScript -->
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Top Navigation -->
+            <header class="bg-white shadow-sm z-10">
+                <div class="flex items-center justify-between px-6 py-4">
+                    <div class="flex items-center space-x-4 flex-1">
+                        <button id="sidebarToggle" class="lg:hidden text-gray-600 hover:text-gray-800">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                        
+                        <div class="relative flex-1 max-w-md">
+                            <input type="text" id="globalSearch" placeholder="Search anything..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <!-- Platform Health Indicator -->
+                        <div class="hidden md:flex items-center space-x-2 px-3 py-2 bg-green-50 rounded-lg">
+                            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                            <span class="text-xs font-medium text-green-700">Platform Healthy</span>
+                        </div>
+                        
+                        <!-- Notifications -->
+                        <button id="notificationBtn" class="relative text-gray-600 hover:text-gray-800">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">23</span>
+                        </button>
+                        
+                        <!-- Emergency Controls -->
+                        <button id="emergencyBtn" class="hidden md:block px-3 py-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            <span class="text-sm font-medium">Emergency</span>
+                        </button>
+                        
+                        <!-- Profile -->
+                        <div class="relative">
+                            <button id="profileBtn" class="flex items-center space-x-3 hover:bg-gray-50 rounded-lg px-3 py-2">
+                                <img src="https://ui-avatars.com/api/?name=Master+Admin&background=3b82f6&color=fff" alt="Admin" class="w-8 h-8 rounded-full">
+                                <div class="text-left hidden md:block">
+                                    <p class="text-sm font-semibold text-gray-800">Master Admin</p>
+                                    <p class="text-xs text-gray-500">Super Admin</p>
+                                </div>
+                                <i class="fas fa-chevron-down text-gray-400 text-sm"></i>
+                            </button>
+                            
+                            <div id="profileMenu" class="dropdown-menu">
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"><i class="fas fa-user mr-2"></i> Profile</a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"><i class="fas fa-cog mr-2"></i> Settings</a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"><i class="fas fa-shield-alt mr-2"></i> Security</a>
+                                <hr class="my-1">
+                                <a href="#" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-50"><i class="fas fa-sign-out-alt mr-2"></i> Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <main class="flex-1 overflow-y-auto p-6" id="mainContent">
+                <!-- Content will be loaded dynamically -->
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals Container -->
+    <div id="modalsContainer"></div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="components.js"></script>
+    <script src="modules.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
